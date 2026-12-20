@@ -44,7 +44,7 @@ Resources:
       DistributionConfig:
         Enabled: true
         DefaultRootObject: index.html
-        PriceClass: PriceClass_100
+        PriceClass: PriceClass_200
         Origins:
           - Id: S3FrontendOrigin
             DomainName: !GetAtt FrontendBucket.RegionalDomainName

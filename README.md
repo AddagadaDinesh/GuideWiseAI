@@ -2,122 +2,152 @@
 
 **Your AI Guide to Travel, Safety & Consumer Rights.**
 
-A responsive awareness website for travel guidance and travel-related rights, consumer protection and complaint procedures, seasonal safety, and practical everyday guidance — built with React, Vite, Python AWS Lambda, Amazon API Gateway, Amazon DynamoDB, Amazon Cognito, and Amazon Bedrock.
+- **GitHub Repository**: https://github.com/AddagadaDinesh/GuideWiseAI
+- **Branch**: `main`
+- **Deployed Website URL**: _Not yet deployed — pending AWS CLI/SAM setup, AWS login, Bedrock model enablement, and explicit billing approval._
 
-> **Status:** Complete local application + AWS serverless infrastructure-as-code (`backend/template.yaml` and optional `backend/frontend-hosting.yaml`). AWS services are **not connected or deployed** until you deploy them with your own AWS account credentials and configure `frontend/.env`.
+---
 
-General awareness only — not legal or medical advice. Verify rules, weather advisories, deadlines, and helplines with official government authorities. In urgent danger in India, call **112**.
+## Project Overview
 
-## Features
+**GuideWise AI** is a responsive full-stack awareness website built with React, Vite, and a serverless Python AWS backend. It helps everyday users navigate **travel guidance and travel-related rights**, **seasonal and cold-weather safety**, **consumer protection and complaint procedures**, and **practical everyday questions** through curated guides linked to official government portals and an AI-powered assistant backed by Amazon Bedrock.
 
-- **Guest Mode & Registered User Mode**
-  - **Guests**: browse the homepage, all Winter Travel, Seasonal Safety, and Consumer Protection guides, and use the AI Assistant without registering. Restricted actions show a friendly **Sign In to Save** modal. Guest chats and saves are never persisted permanently.
-  - **Registered Users**: sign up / sign in via AWS Cognito (with email verification & password reset), save favourite guides, save/resume/delete chat history, manage profile details (display name, home region, travel notes), change password, clear their own data, and log out securely. Strict account-level data isolation ensures no user can view another user's saved data.
-- **16 Curated Awareness Guides**
-  - **Winter Travel**: clothing preparation, travel packing checklist, road travel precautions, travel planning, train delays/cancellations, lost belongings.
-  - **Seasonal Safety**: cold-weather health & safety, snow and icy-road precautions, emergency preparation, fog & low-visibility safety.
-  - **Consumer Protection**: core consumer rights, online shopping disputes, refunds & cancellations, damaged/defective products, complaint filing process, official grievance resources.
-- **GuideWise AI Assistant**
-  - Calls Amazon Bedrock securely through API Gateway + Lambda with grounded DynamoDB guidance context, input validation, error/throttling handling, and official-source reminders.
-  - Falls back cleanly to local sample-guide matching when Bedrock isn't configured or available.
-- **Admin Dashboard (RBAC Protected)**
-  - Aggregate non-PII analytics (guide count, profile count, anonymous AI requests) and full guide management (create/edit/delete guides with HTTPS source validation). Backend strictly enforces Cognito `admin` group or `custom:role = admin`.
+> **Disclaimer:** GuideWise AI provides general educational awareness only — not legal or medical advice. Always verify current rules, deadlines, advisories, and contact details on official government portals. In urgent danger in India, call **112**.
+
+## Problem Statement
+
+Travellers and everyday consumers often struggle to find concise, trustworthy, action-oriented guidance when dealing with train delays, lost belongings, harsh weather/fog/snow risks, online shopping disputes, overdue refunds, or defective products. Information is scattered across portals, jargon-heavy, and difficult to organise quickly under stress.
+
+## Objectives
+
+1. Provide structured, plain-language guides backed by official `https://` portals across travel, safety, and consumer rights.
+2. Offer immediate **Guest Mode** access with zero forced registration while strictly protecting private user data.
+3. Enable **Registered Users** to authenticate securely with Amazon Cognito, save favourite guides, manage profiles, and persist isolated chat history.
+4. Provide a grounded, guardrailed **Amazon Bedrock AI Assistant** strictly invoked from the backend.
+5. Protect administrative analytics and guide management with Cognito role-based access control (RBAC).
+6. Deliver reproducible AWS infrastructure-as-code (`backend/template.yaml` and `backend/frontend-hosting.yaml`).
+
+## Main Features
+
+- **Guest Mode & Registered User Mode** with friendly **Sign In to Save** modal for restricted actions.
+- **16 Curated Awareness Guides** (searchable, filterable by topic, linked to official Indian portals):
+  - *Winter Travel*: clothing preparation, packing checklist, road travel precautions, travel planning, train delays/cancellations, lost belongings.
+  - *Seasonal Safety*: cold-weather health & safety, snow & icy-road precautions, emergency preparation, fog & low-visibility safety.
+  - *Consumer Protection*: core consumer rights, online shopping disputes, refunds & cancellations, damaged/defective products, complaint filing process, official grievance resources.
+- **GuideWise AI Assistant** grounded on DynamoDB guidance records with input validation, safety guardrails, anonymous aggregate usage counters, and clear error states (never silently faking Bedrock output in production).
+- **Personal User Dashboard**: profile editing (display name, home region, travel notes), saved favourites, saved/resumable/deletable chat history, password change (Cognito), clear-own-data, and secure logout.
+- **Admin Dashboard (RBAC Protected)**: non-PII aggregate metrics (`guidanceCount`, `profileCount`, `aiRequests`) plus full create/edit/delete guide management with HTTPS URL validation.
+- **Responsive Design**: desktop, laptop, tablet, and mobile (`950px`, `850px`, `620px` breakpoints).
 
 ## Technology Stack
 
-- **Frontend**: React, Vite, `lucide-react`, modern responsive CSS (custom design tokens, desktop/tablet/mobile breakpoints).
-- **Backend**: AWS Lambda (Python 3.12), `boto3`, Amazon API Gateway (REST + Cognito Authorizer + throttling).
-- **Database**: Amazon DynamoDB (`PAY_PER_REQUEST` tables for guidance, profiles, conversations, favourites, and anonymous metadata).
-- **AI & Auth**: Amazon Bedrock (`converse` API), Amazon Cognito User Pools (public SPA client, no client secret).
-- **Infrastructure & Hosting**: AWS SAM (`backend/template.yaml`) and optional S3 + CloudFront OAC hosting (`backend/frontend-hosting.yaml`).
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, Vite 8, `lucide-react`, ES modules, CSS custom properties, native `fetch` |
+| Testing | Node built-in test runner (`node --test`), Python `unittest` |
+| Auth | Amazon Cognito User Pools (public SPA client, no secret, JWT tokens in `sessionStorage`) |
+| Backend | AWS Lambda (Python 3.12), `boto3`, Amazon API Gateway (REST + Cognito Authorizer + throttling) |
+| Database | Amazon DynamoDB (`PAY_PER_REQUEST`, 5 tables) |
+| AI | Amazon Bedrock (`converse` API; recommended `apac.amazon.nova-micro-v1:0` in `ap-south-1`) |
+| Hosting & IaC | AWS SAM (`backend/template.yaml`), optional S3 + CloudFront OAC (`backend/frontend-hosting.yaml`) |
 
-## Local Setup & Execution
+## System Architecture
 
-Requirements: **Node.js 20+**, **npm**, **Python 3.12+** (for backend tests/packaging).
+```text
+User (Desktop / Mobile Browser)
+  │
+  ▼
+Amazon CloudFront (HTTPS, OAC, Security Headers, SPA Routing)
+  │
+  ├──► Amazon S3 (Private Static Frontend Bucket — React + Vite dist/)
+  │
+  ├──► Amazon Cognito User Pool (Sign up, verify email, sign in, reset password, admin group)
+  │
+  └──► Amazon API Gateway REST API (Prod stage, exact CORS origin, 20 RPS / 40 burst throttling)
+         │
+         ├── PUBLIC (Authorizer: NONE)
+         │     ├── POST /assistant     ──► Lambda (assistant)     ──► Amazon Bedrock (converse)
+         │     │                                                    ├── reads DynamoDB (GuideWiseGuidance)
+         │     │                                                    └── updates DynamoDB (GuideWiseMetadata)
+         │     └── GET  /guidance      ──► Lambda (guidance)      ──► DynamoDB (GuideWiseGuidance)
+         │
+         ├── AUTHENTICATED (CognitoAuthorizer — scoped to verified JWT `sub`)
+         │     ├── GET/PUT/DELETE /profile              ──► Lambda (profile)       ──► GuideWiseProfiles
+         │     ├── GET/POST/DELETE /conversations[/{id}]──► Lambda (conversations) ──► GuideWiseConversations
+         │     └── GET/POST/DELETE /favorites[/{id}]    ──► Lambda (favorites)     ──► GuideWiseFavorites
+         │
+         └── ADMIN ONLY (CognitoAuthorizer + `admin` group / `custom:role = admin`)
+               ├── POST/PUT/DELETE /guidance[/{id}]     ──► Lambda (guidance)      ──► GuideWiseGuidance
+               └── GET /admin                           ──► Lambda (admin)         ──► Aggregate Counts Only
+```
+
+## How Key Components Work
+
+- **AI Assistant**: Frontend sends questions to `POST /assistant` (no AWS credentials in browser). Lambda validates input (max `1000` chars), retrieves matching verified guides from `GuideWiseGuidance`, passes them as grounded context to Amazon Bedrock `converse`, maps `ThrottlingException` (`429`) and `AccessDeniedException` (`503`), and increments only an anonymous aggregate counter (`ai_requests_total`). Guest prompts are never saved.
+- **Authentication**: Uses Cognito User Pools public API directly via `fetch` (`USER_PASSWORD_AUTH` / `REFRESH_TOKEN_AUTH`). Tokens live only in `sessionStorage` (`1 hour` ID/access tokens, `7 days` refresh token). Passwords are **never** written to `localStorage`, `sessionStorage`, or logs. When `VITE_DEMO_MODE=true` or env vars are empty, a clearly labelled local development mode runs without pretending to be production authentication.
+- **Database**: Five `PAY_PER_REQUEST` DynamoDB tables: `GuideWiseGuidance` (`guidanceId`), `GuideWiseProfiles` (`userId`), `GuideWiseConversations` (`userId` + `conversationId`), `GuideWiseFavorites` (`userId` + `guideId`), and `GuideWiseMetadata` (`metricKey`). Every private read/write derives `userId` strictly from verified Cognito JWT `claims.sub`.
+
+## Local Setup & Testing
+
+Requirements: **Node.js 20+**, **npm**, **Python 3.12+** (local tests verified on Python 3.13.1).
 
 ```powershell
+# Run locally (Local Development Mode — no AWS account required)
 cd frontend
 npm install
 npm run dev
+
+# Frontend production build & automated tests
+npm run build
+node --test tests/services.test.mjs
+npm audit --omit=dev
+
+# Backend unit tests & seed dry-run
+cd ..
+python -m unittest discover -s backend/tests -v
+python backend/scripts/seed_guidance.py --dry-run
 ```
 
-Open the local URL printed by Vite (normally `http://localhost:5173`). No AWS account is needed for local development mode.
+## Environment Configuration
 
-> **Security note on Local Development Mode**: When Cognito env vars are unset (or `VITE_DEMO_MODE=true`), the app runs in a clearly labelled **Local Preview Mode** (not production authentication). Passwords are **never** stored in `localStorage`, `sessionStorage`, or plain text.
-
-## Connect AWS
-
-Copy `frontend/.env.example` to `frontend/.env` and populate values from your deployed SAM stack:
+Copy `frontend/.env.example` to `frontend/.env` (never commit `.env`):
 
 ```env
-VITE_API_BASE_URL=https://YOUR_API_ID.execute-api.YOUR_REGION.amazonaws.com/Prod
+VITE_API_BASE_URL=https://YOUR_API_ID.execute-api.ap-south-1.amazonaws.com/Prod
 VITE_COGNITO_USER_POOL_ID=YOUR_USER_POOL_ID
 VITE_COGNITO_CLIENT_ID=YOUR_APP_CLIENT_ID
-VITE_AWS_REGION=YOUR_REGION
+VITE_AWS_REGION=ap-south-1
 VITE_DEMO_MODE=false
 ```
 
-See:
-- [docs/AWS_ARCHITECTURE.md](docs/AWS_ARCHITECTURE.md)
-- [docs/AWS_DEPLOYMENT.md](docs/AWS_DEPLOYMENT.md)
-- [docs/TESTING.md](docs/TESTING.md)
+## AWS Deployment
 
-## Running Tests & Production Build
+Requires AWS CLI, AWS SAM CLI, AWS authentication (`aws configure` or SSO), Bedrock model access, and explicit approval for potential charges.
 
 ```powershell
-# Frontend tests & production build
-cd frontend
-node --test tests/services.test.mjs
-npm run build
-
-# Backend Lambda unit tests
-cd ..
-python -m unittest discover -s backend/tests -v
+.\scripts\deploy.ps1 -Region ap-south-1 -BedrockModelId apac.amazon.nova-micro-v1:0
 ```
 
-## Project Structure
+See [docs/AWS_DEPLOYMENT_GUIDE.md](docs/AWS_DEPLOYMENT_GUIDE.md) for full step-by-step commands, cost breakdown, and cleanup instructions.
 
-```text
-GuideWiseAI/
-├── frontend/
-│   ├── src/
-│   │   ├── components/       # Header, Footer, GuidanceCard, SignInPromptModal
-│   │   ├── pages/            # Home, Auth, Assistant, Guides, Dashboard (User + Admin)
-│   │   ├── services/         # authService.js (Cognito), storageService.js (API/isolation)
-│   │   ├── config.js         # Runtime AWS/demo flags
-│   │   ├── data.js           # 16 curated travel, safety & consumer guides
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── styles.css
-│   ├── tests/services.test.mjs
-│   ├── .env.example
-│   ├── index.html
-│   └── package.json
-├── backend/
-│   ├── functions/
-│   │   ├── admin/app.py          # Admin-only aggregate metrics
-│   │   ├── assistant/app.py      # Public Bedrock AI + DynamoDB grounding
-│   │   ├── conversations/app.py  # Cognito-scoped chat CRUD + pagination
-│   │   ├── favorites/app.py      # Cognito-scoped favourite guides + pagination
-│   │   ├── guidance/app.py       # Public guide reads + admin guide CRUD
-│   │   └── profile/app.py        # Cognito-scoped profile CRUD
-│   ├── tests/test_lambdas.py
-│   ├── requirements.txt
-│   ├── template.yaml             # Backend SAM infrastructure
-│   └── frontend-hosting.yaml     # Optional S3 + CloudFront OAC template
-└── docs/
-    ├── AWS_ARCHITECTURE.md
-    ├── AWS_DEPLOYMENT.md
-    ├── ARCHITECTURE.md
-    └── TESTING.md
-```
+## Security Considerations
 
-## Screenshots
+- Zero AWS credentials or secrets in frontend code or Git history.
+- Private S3 bucket behind CloudFront OAC + HTTPS redirect + HSTS / `X-Frame-Options: DENY` / `nosniff`.
+- Exact production CORS origin (deployment script rejects wildcard `*`).
+- Backend derives `userId` strictly from Cognito JWT `sub` and ignores spoofed `userId`/`role`.
+- API Gateway stage throttling (`20` req/s, burst `40`).
 
-_Add screenshots after running locally or deploying to AWS:_
-- Homepage (Guest Mode & Registered Mode)
-- Winter Travel / Seasonal Safety / Consumer Protection Guides
-- AI Assistant (sample-guide preview & Bedrock mode)
-- Personal User Dashboard & Profile Management
-- Admin Content & Analytics Dashboard
-- Mobile responsive view (~390px)
+## Limitations & Future Enhancements
+
+- **Current limitations**: AWS resources are not yet deployed; live Bedrock inference, Cognito email delivery, and CloudFront URL await AWS setup. Local development mode does not verify passwords server-side.
+- **Future enhancements**: Retrieval-Augmented Generation (RAG) with vector embeddings over verified government circulars, multilingual Indian language support, real-time IMD/IRCTC API integrations, automated CI/CD (GitHub Actions), and private S3 document uploads via presigned URLs.
+
+## Documentation Index
+
+- [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md)
+- [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md)
+- [docs/AWS_DEPLOYMENT_GUIDE.md](docs/AWS_DEPLOYMENT_GUIDE.md)
+- [docs/TESTING_REPORT.md](docs/TESTING_REPORT.md)
+- [docs/SECURITY_REPORT.md](docs/SECURITY_REPORT.md)
+- [docs/FINAL_SUBMISSION_CHECKLIST.md](docs/FINAL_SUBMISSION_CHECKLIST.md)
