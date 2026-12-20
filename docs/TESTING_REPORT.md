@@ -14,16 +14,17 @@ All automated results below were actually executed in this environment (`Node.js
 | SAM / CloudFormation YAML syntax check | **PASS** | `template.yaml` (15 resources), `frontend-hosting.yaml` (5 resources) |
 | PowerShell deploy script parser (`scripts/deploy.ps1`) | **PASS** | `0 syntax errors` |
 | Leftover brand scan (`WinterWise`) | **PASS** | `ZERO remaining WinterWise references found!` |
-| Git tracked-file & secret-pattern scan | **PASS** | `39 tracked files`, zero forbidden files, zero secret patterns |
+| GitHub Pages subpath build (`VITE_BASE_PATH=/GuideWiseAI/`) | **PASS** | `dist/index.html` references `/GuideWiseAI/assets/` cleanly |
+| Headless Chrome screenshots & visual check | **PASS** | `desktop-home.png` (`1440x900`), `desktop-full.png` (`1440x1800`), `mobile-home.png` (`500x880`) captured & visually verified |
+| Git tracked-file & secret-pattern scan | **PASS** | Zero forbidden files, zero secret patterns |
 
-## Tests Blocked by External Dependencies
+## Intentionally Skipped (Zero-Cost Requirement)
 
-| Check | Status | Exact Reason |
+| Check | Status | Reason |
 | --- | --- | --- |
-| `sam validate --lint` / `sam build` | **BLOCKED** | `sam` CLI is not installed on this PC yet (requires elevated `winget install --id Amazon.SAM-CLI -e`) |
-| Live AWS API / Cognito / DynamoDB / Bedrock tests | **BLOCKED** | `aws` CLI and AWS credentials are not configured, and billing approval is pending |
-| Automated interactive Chrome browser QA | **BLOCKED** | Chrome remote debugging (`DevToolsActivePort`) is not enabled on this PC |
-| Production CloudFront HTTPS & live website checks | **BLOCKED** | Pending AWS deployment |
+| Live AWS provisioning / `sam deploy` / CloudFormation deploy | **SKIPPED ($0)** | Zero-cost policy: no AWS resources created, no payment method added |
+| Amazon Bedrock live inference | **SKIPPED ($0)** | Bedrock has no always-free tier; kept unconfigured |
+| `sam validate --lint` | **BLOCKED** | `sam` CLI not installed on this PC yet (YAML parsed cleanly offline) |
 
 ## Post-Deployment Verification Checklist
 Once deployed, test on the live CloudFront `https://` URL:

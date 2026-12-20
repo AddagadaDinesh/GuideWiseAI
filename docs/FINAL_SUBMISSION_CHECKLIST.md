@@ -18,10 +18,10 @@
 - [x] Strict per-user data isolation & admin RBAC verified in unit tests
 - [x] Frontend build (`npm run build`), frontend tests (`4/4`), backend tests (`6/6`), `npm audit` (`0` vulnerabilities), seed dry-run (`16` guides), and YAML checks all passed
 - [x] GitHub repository connected, clean history, zero secrets committed
-- [x] `README.md` and all 6 `docs/` files created
-- [ ] Install `AWS CLI` and `AWS SAM CLI` in elevated PowerShell
-- [ ] Authenticate AWS account (`aws configure` or `aws configure sso`) and set up AWS Budget alert
-- [ ] Enable Amazon Bedrock model access in `ap-south-1` (recommended: `apac.amazon.nova-micro-v1:0`)
-- [ ] Approve AWS cost estimate and run `.\scripts\deploy.ps1 -Region ap-south-1 -BedrockModelId apac.amazon.nova-micro-v1:0`
-- [ ] Run live smoke tests on CloudFront HTTPS URL + add real screenshots to `README.md`
-- [ ] Add live CloudFront URL to `README.md` and push final update to GitHub
+- [x] `README.md` and all 6 `docs/` files + `docs/ZERO_COST_GUIDE.md` created
+- [x] Zero-cost GitHub Pages deployment workflow added (`.github/workflows/deploy-pages.yml`) with verified `/GuideWiseAI/` subpath build
+- [x] Honest zero-cost AI labelling (built-in guide search clearly states no live AI model is configured)
+- [x] Real screenshots captured from local build (`docs/screenshots/desktop-home.png`, `desktop-full.png`, `mobile-home.png`)
+- [x] Mobile & desktop responsive layout visually verified (responsive CSS containment hardened)
+- [ ] Optional ($0.00): Enable **Settings → Pages → Source: GitHub Actions** on GitHub to publish `https://addagadadinesh.github.io/GuideWiseAI/`
+- [ ] Optional (future paid/card-backed): Deploy AWS backend via `scripts/deploy.ps1` only if you later choose to spend on AWS/Bedrock

@@ -4,7 +4,8 @@
 
 - **GitHub Repository**: https://github.com/AddagadaDinesh/GuideWiseAI
 - **Branch**: `main`
-- **Deployed Website URL**: _Not yet deployed — pending AWS CLI/SAM setup, AWS login, Bedrock model enablement, and explicit billing approval._
+- **Zero-Cost Hosting (Ready)**: GitHub Pages workflow pre-configured (`.github/workflows/deploy-pages.yml`) — enable under **Settings → Pages → GitHub Actions** for `$0.00` HTTPS hosting at `https://addagadadinesh.github.io/GuideWiseAI/`.
+- **AWS Cloud Deployment**: Preserved in `backend/` for future use; **not deployed** under the zero-cost requirement.
 
 ---
 
@@ -143,8 +144,17 @@ See [docs/AWS_DEPLOYMENT_GUIDE.md](docs/AWS_DEPLOYMENT_GUIDE.md) for full step-b
 - **Current limitations**: AWS resources are not yet deployed; live Bedrock inference, Cognito email delivery, and CloudFront URL await AWS setup. Local development mode does not verify passwords server-side.
 - **Future enhancements**: Retrieval-Augmented Generation (RAG) with vector embeddings over verified government circulars, multilingual Indian language support, real-time IMD/IRCTC API integrations, automated CI/CD (GitHub Actions), and private S3 document uploads via presigned URLs.
 
+## Screenshots (Captured From Local Build)
+
+![GuideWise AI Desktop Homepage](docs/screenshots/desktop-home.png)
+
+![GuideWise AI Mobile View](docs/screenshots/mobile-home.png)
+
+![GuideWise AI Full Homepage](docs/screenshots/desktop-full.png)
+
 ## Documentation Index
 
+- [docs/ZERO_COST_GUIDE.md](docs/ZERO_COST_GUIDE.md) *(Free hosting & no-card AI options)*
 - [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md)
 - [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md)
 - [docs/AWS_DEPLOYMENT_GUIDE.md](docs/AWS_DEPLOYMENT_GUIDE.md)

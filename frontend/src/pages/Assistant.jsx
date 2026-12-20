@@ -78,11 +78,11 @@ function makeLocalAnswer(question, allGuides) {
 
   const topSteps = scored[0].details?.slice(0, 2) || [];
   const stepText = topSteps.length
-    ? `\n\nKey starting points:\n• ${topSteps.join('\n• ')}`
+    ? `\n\nKey starting points from "${scored[0].title}":\n• ${topSteps.join('\n• ')}`
     : '';
 
   return {
-    text: `Here is general awareness based on the GuideWise guides.${stepText}\n\nAlways verify current rules, weather warnings, deadlines, and procedures with the linked official source. This is general educational guidance, not legal or medical advice.`,
+    text: `Matched from the built-in verified guides (no live AI model configured in zero-cost mode).${stepText}\n\nAlways verify current rules, weather warnings, deadlines, and procedures with the linked official source. General educational guidance only — not legal or medical advice.`,
     sources: scored,
   };
 }
@@ -273,7 +273,7 @@ export default function Assistant({
               ? 'Live AI service is temporarily unavailable — please retry or browse guides.'
               : assistantMode === 'connecting'
                 ? 'Connected to live AWS AI backend (Amazon Bedrock).'
-                : 'Using verified sample awareness guides in local development mode.'}
+                : 'Running in zero-cost mode: searches the 16 verified guides directly (live AI model not configured).'}
         </p>
       </div>
 
@@ -334,7 +334,7 @@ export default function Assistant({
                     ? 'Live AI temporarily unavailable'
                     : assistantMode === 'connecting'
                       ? 'AWS AI ready'
-                      : 'Local sample-guide preview'}
+                      : 'Guide search · AI model not configured'}
                 {isGuest ? ' · Temporary guest session' : ''}
               </small>
             </div>
