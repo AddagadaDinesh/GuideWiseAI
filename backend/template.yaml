@@ -1,0 +1,349 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WinterWise AI serverless backend with Guest Mode, Cognito Auth, Profiles, Bedrock AI, and Admin RBAC
+
+Parameters:
+  AllowedOrigin:
+    Type: String
+    Default: '*'
+    Description: Exact frontend origin in production (e.g., https://d123456.cloudfront.net or Amplify URL)
+  BedrockModelId:
+    Type: String
+    Default: ''
+    Description: Amazon Bedrock foundation model ID enabled in this region (e.g., anthropic.claude-3-haiku-20240307-v1:0)
+  BedrockModelArn:
+    Type: String
+    Default: ''
+    Description: Optional explicit Bedrock model ARN for strict least-privilege IAM scoping
+
+Conditions:
+  HasBedrockModelArn: !Not [!Equals [!Ref BedrockModelArn, '']]
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Timeout: 20
+    MemorySize: 256
+    Environment:
+      Variables:
+        ALLOWED_ORIGIN: !Ref AllowedOrigin
+
+Resources:
+  WinterWiseUserPool:
+    Type: AWS::Cognito::UserPool
+    Properties:
+      UserPoolName: WinterWiseUserPool
+      UsernameAttributes: [email]
+      AutoVerifiedAttributes: [email]
+      Policies:
+        PasswordPolicy:
+          MinimumLength: 8
+          RequireLowercase: true
+          RequireUppercase: true
+          RequireNumbers: true
+          RequireSymbols: false
+      Schema:
+        - Name: name
+          AttributeDataType: String
+          Mutable: true
+          Required: false
+        - Name: role
+          AttributeDataType: String
+          Mutable: true
+          Required: false
+
+  WinterWiseUserPoolClient:
+    Type: AWS::Cognito::UserPoolClient
+    Properties:
+      ClientName: WinterWiseWebClient
+      UserPoolId: !Ref WinterWiseUserPool
+      GenerateSecret: false
+      AccessTokenValidity: 1
+      IdTokenValidity: 1
+      RefreshTokenValidity: 7
+      TokenValidityUnits:
+        AccessToken: hours
+        IdToken: hours
+        RefreshToken: days
+      ExplicitAuthFlows:
+        - ALLOW_USER_PASSWORD_AUTH
+        - ALLOW_USER_SRP_AUTH
+        - ALLOW_REFRESH_TOKEN_AUTH
+      PreventUserExistenceErrors: ENABLED
+
+  AdminGroup:
+    Type: AWS::Cognito::UserPoolGroup
+    Properties:
+      GroupName: admin
+      UserPoolId: !Ref WinterWiseUserPool
+      Description: Administrators allowed to manage guidance content and view aggregate analytics
+
+  WinterWiseApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: Prod
+      MethodSettings:
+        - ResourcePath: '/*'
+          HttpMethod: '*'
+          ThrottlingRateLimit: 20
+          ThrottlingBurstLimit: 40
+      Cors:
+        AllowMethods: "'GET,POST,PUT,DELETE,OPTIONS'"
+        AllowHeaders: "'Content-Type,Authorization'"
+        AllowOrigin: !Sub "'${AllowedOrigin}'"
+      Auth:
+        DefaultAuthorizer: CognitoAuthorizer
+        AddDefaultAuthorizerToCorsPreflight: false
+        Authorizers:
+          CognitoAuthorizer:
+            UserPoolArn: !GetAtt WinterWiseUserPool.Arn
+
+  GuidanceTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterWiseGuidance
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: guidanceId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: guidanceId, KeyType: HASH }
+
+  ProfilesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterWiseProfiles
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: userId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userId, KeyType: HASH }
+
+  ConversationsTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterWiseConversations
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: userId, AttributeType: S }
+        - { AttributeName: conversationId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userId, KeyType: HASH }
+        - { AttributeName: conversationId, KeyType: RANGE }
+
+  FavoritesTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterWiseFavorites
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: userId, AttributeType: S }
+        - { AttributeName: guideId, AttributeType: S }
+      KeySchema:
+        - { AttributeName: userId, KeyType: HASH }
+        - { AttributeName: guideId, KeyType: RANGE }
+
+  MetadataTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: WinterWiseMetadata
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - { AttributeName: metricKey, AttributeType: S }
+      KeySchema:
+        - { AttributeName: metricKey, KeyType: HASH }
+
+  AssistantFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/assistant/
+      Handler: app.lambda_handler
+      Environment:
+        Variables:
+          BEDROCK_MODEL_ID: !Ref BedrockModelId
+          GUIDANCE_TABLE: !Ref GuidanceTable
+          METADATA_TABLE: !Ref MetadataTable
+      Policies:
+        - DynamoDBReadPolicy: { TableName: !Ref GuidanceTable }
+        - Statement:
+            - Effect: Allow
+              Action: [dynamodb:UpdateItem]
+              Resource: !GetAtt MetadataTable.Arn
+            - Effect: Allow
+              Action: [bedrock:InvokeModel]
+              Resource: !If
+                - HasBedrockModelArn
+                - !Ref BedrockModelArn
+                - !Sub 'arn:aws:bedrock:${AWS::Region}::foundation-model/*'
+      Events:
+        Ask:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /assistant
+            Method: post
+            Auth:
+              Authorizer: NONE
+
+  GuidanceFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/guidance/
+      Handler: app.lambda_handler
+      Environment:
+        Variables:
+          GUIDANCE_TABLE: !Ref GuidanceTable
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref GuidanceTable }
+      Events:
+        List:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /guidance
+            Method: get
+            Auth:
+              Authorizer: NONE
+        Create:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /guidance
+            Method: post
+        Update:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /guidance/{guidanceId}
+            Method: put
+        Delete:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /guidance/{guidanceId}
+            Method: delete
+
+  ProfileFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/profile/
+      Handler: app.lambda_handler
+      Environment:
+        Variables:
+          PROFILES_TABLE: !Ref ProfilesTable
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ProfilesTable }
+      Events:
+        Get:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /profile
+            Method: get
+        Put:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /profile
+            Method: put
+        Delete:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /profile
+            Method: delete
+
+  ConversationsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/conversations/
+      Handler: app.lambda_handler
+      Environment:
+        Variables:
+          CONVERSATIONS_TABLE: !Ref ConversationsTable
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref ConversationsTable }
+      Events:
+        List:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /conversations
+            Method: get
+        Save:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /conversations
+            Method: post
+        Delete:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /conversations/{conversationId}
+            Method: delete
+
+  FavoritesFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/favorites/
+      Handler: app.lambda_handler
+      Environment:
+        Variables:
+          FAVORITES_TABLE: !Ref FavoritesTable
+      Policies:
+        - DynamoDBCrudPolicy: { TableName: !Ref FavoritesTable }
+      Events:
+        List:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /favorites
+            Method: get
+        Save:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /favorites
+            Method: post
+        Delete:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /favorites/{guideId}
+            Method: delete
+
+  AdminFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: functions/admin/
+      Handler: app.lambda_handler
+      Environment:
+        Variables:
+          GUIDANCE_TABLE: !Ref GuidanceTable
+          PROFILES_TABLE: !Ref ProfilesTable
+          METADATA_TABLE: !Ref MetadataTable
+      Policies:
+        - DynamoDBReadPolicy: { TableName: !Ref GuidanceTable }
+        - DynamoDBReadPolicy: { TableName: !Ref ProfilesTable }
+        - DynamoDBReadPolicy: { TableName: !Ref MetadataTable }
+      Events:
+        Status:
+          Type: Api
+          Properties:
+            RestApiId: !Ref WinterWiseApi
+            Path: /admin
+            Method: get
+
+Outputs:
+  ApiUrl:
+    Description: API Gateway endpoint for VITE_API_BASE_URL
+    Value: !Sub 'https://${WinterWiseApi}.execute-api.${AWS::Region}.amazonaws.com/Prod'
+  CognitoUserPoolId:
+    Description: Cognito User Pool ID for VITE_COGNITO_USER_POOL_ID
+    Value: !Ref WinterWiseUserPool
+  CognitoClientId:
+    Description: Cognito App Client ID for VITE_COGNITO_CLIENT_ID
+    Value: !Ref WinterWiseUserPoolClient
+  AwsRegion:
+    Description: Deployed AWS Region for VITE_AWS_REGION
+    Value: !Ref AWS::Region
