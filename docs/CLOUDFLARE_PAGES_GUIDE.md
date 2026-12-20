@@ -46,7 +46,7 @@ This project is hosted on **Cloudflare** (Free plan — **no credit card require
 
 ## 3. Built-In Files Added for Cloudflare Pages
 
-- `frontend/public/_redirects`: `/* /index.html 200` (SPA fallback so refreshes and deep links never 404).
+- `wrangler.jsonc`: configures Worker `guidewiseai` to build `./frontend` and serve `./frontend/dist` with `"not_found_handling": "single-page-application"` (no `_redirects` rule needed — avoids error `100324`).
 - `frontend/public/_headers`: security headers (`X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`) plus immutable caching for `/assets/*` and `no-cache` for `/index.html`.
 - `frontend/vite.config.js`: builds cleanly at root path `/`.
 

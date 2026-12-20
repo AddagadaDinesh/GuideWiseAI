@@ -14,7 +14,7 @@ All automated results below were actually executed in this environment (`Node.js
 | SAM / CloudFormation YAML syntax check | **PASS** | `template.yaml` (15 resources), `frontend-hosting.yaml` (5 resources) |
 | PowerShell deploy script parser (`scripts/deploy.ps1`) | **PASS** | `0 syntax errors` |
 | Leftover brand scan (`WinterWise`) | **PASS** | `ZERO remaining WinterWise references found!` |
-| Cloudflare Pages root-path build (`VITE_BASE_PATH=/`, `VITE_DEMO_MODE=true`) | **PASS** | `dist/index.html` references `/assets/*`; `_redirects` & `_headers` copied cleanly to `dist/` |
+| Cloudflare Workers Static Assets build (`VITE_BASE_PATH=/`) | **PASS** | `dist/index.html` references `/assets/*`; `_headers` copied cleanly; `_redirects` removed (SPA handled by `wrangler.jsonc`) |
 | Headless Chrome screenshots & visual check | **PASS** | `desktop-home.png` (`1440x900`), `desktop-full.png` (`1440x1800`), `mobile-home.png` (`500x880`) captured & visually verified |
 | Git tracked-file & secret-pattern scan | **PASS** | Zero forbidden files, zero secret patterns |
 
