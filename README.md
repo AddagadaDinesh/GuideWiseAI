@@ -2,9 +2,9 @@
 
 **Your AI Guide to Travel, Safety & Consumer Rights.**
 
-- **GitHub Repository**: https://github.com/AddagadaDinesh/GuideWiseAI
+- **GitHub Repository (Source Control & Backup Only)**: https://github.com/AddagadaDinesh/GuideWiseAI
 - **Branch**: `main`
-- **Zero-Cost Hosting (Ready)**: GitHub Pages workflow pre-configured (`.github/workflows/deploy-pages.yml`) — enable under **Settings → Pages → GitHub Actions** for `$0.00` HTTPS hosting at `https://addagadadinesh.github.io/GuideWiseAI/`.
+- **Zero-Cost Hosting (Configured)**: **Cloudflare Pages** (Free plan, ₹0 / no credit card required) — project `guidewise-ai`, root directory `frontend`, build command `npm run build`, output directory `dist`, env vars `VITE_BASE_PATH=/` & `VITE_DEMO_MODE=true`. Expected URL: `https://guidewise-ai.pages.dev` (see [docs/CLOUDFLARE_PAGES_GUIDE.md](docs/CLOUDFLARE_PAGES_GUIDE.md)). GitHub Pages hosting has been removed.
 - **AWS Cloud Deployment**: Preserved in `backend/` for future use; **not deployed** under the zero-cost requirement.
 
 ---
@@ -121,7 +121,26 @@ VITE_AWS_REGION=ap-south-1
 VITE_DEMO_MODE=false
 ```
 
-## AWS Deployment
+## Cloudflare Pages Hosting (₹0 / No Credit Card)
+
+GitHub is used solely for source-code storage and version control. Production static hosting is configured for **Cloudflare Pages**:
+
+| Setting | Value |
+| --- | --- |
+| Project name | `guidewise-ai` |
+| Production branch | `main` |
+| Framework preset | `Vite` |
+| Root directory | `frontend` |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Environment variables | `VITE_BASE_PATH=/`, `VITE_DEMO_MODE=true` |
+
+- **Automatic deploys**: Every push to `main` triggers a Cloudflare Pages rebuild & deploy.
+- **Rollback**: Cloudflare Dashboard → `guidewise-ai` → **Deployments** → `⋮` → **Rollback to this deployment**.
+- **Disable hosting**: Pause auto-deploys or delete the `guidewise-ai` Pages project in Cloudflare without affecting your GitHub repository.
+- Full walkthrough: [docs/CLOUDFLARE_PAGES_GUIDE.md](docs/CLOUDFLARE_PAGES_GUIDE.md).
+
+## AWS Deployment (Preserved for Future Use — Not Deployed)
 
 Requires AWS CLI, AWS SAM CLI, AWS authentication (`aws configure` or SSO), Bedrock model access, and explicit approval for potential charges.
 
@@ -154,6 +173,7 @@ See [docs/AWS_DEPLOYMENT_GUIDE.md](docs/AWS_DEPLOYMENT_GUIDE.md) for full step-b
 
 ## Documentation Index
 
+- [docs/CLOUDFLARE_PAGES_GUIDE.md](docs/CLOUDFLARE_PAGES_GUIDE.md) *(₹0 Cloudflare Pages hosting setup, rollback & disable)*
 - [docs/ZERO_COST_GUIDE.md](docs/ZERO_COST_GUIDE.md) *(Free hosting & no-card AI options)*
 - [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md)
 - [docs/SYSTEM_ARCHITECTURE.md](docs/SYSTEM_ARCHITECTURE.md)

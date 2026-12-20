@@ -10,21 +10,17 @@ This guide documents genuinely **$0.00 / no-credit-card-required** options for h
 
 | Provider | Card Required? | Commercial Use? | Verified Free-Plan Limits / Restrictions |
 | --- | --- | --- | --- |
-| **GitHub Pages** *(workflow pre-configured)* | **No** | No (personal, educational, open-source only) | Public repo only; 1 GB site size; 100 GB/month soft bandwidth limit (rate-limited, never billed); static files only. |
-| **Cloudflare Pages** | **No** | **Yes** | Unlimited static requests; 500 builds/month; optional Functions draw from Workers free tier (100k req/day, 10 ms CPU cap). |
+| **Cloudflare Pages** *(recommended & configured)* | **No** | **Yes** | Unlimited static requests; 500 builds/month; optional Functions draw from Workers free tier (100k req/day, 10 ms CPU cap). |
+| **GitHub Pages** *(not used)* | **No** | No (personal, educational, open-source only) | Public repo only; 1 GB site size; 100 GB/month soft bandwidth limit; static files only. |
 | **Vercel Hobby** | **No** | No (non-commercial personal only) | 100 GB data transfer/mo; 1M CDN req/mo; exceeding limits pauses features (never auto-bills). |
 | **Netlify Free** | **No** | **Yes** | 300 credits/month pool (15/deploy, 20/GB bandwidth ≈ ~15 GB max); **hard pause** when credits run out. |
 
-### Recommended Zero-Cost Option: **GitHub Pages** (Pre-Configured!)
-This repository already includes [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml), which builds `frontend/dist` with `VITE_BASE_PATH=/GuideWiseAI/` and `VITE_DEMO_MODE=true`.
+### Recommended Zero-Cost Option: **Cloudflare Pages** (Configured!)
+GitHub Pages deployment has been removed; GitHub is used **only** for source-code storage and version control. The project is configured for **Cloudflare Pages** at root path `/` (`frontend/public/_redirects`, `frontend/public/_headers`, `frontend/vite.config.js`).
 
-To publish for **$0.00**:
-1. Open https://github.com/AddagadaDinesh/GuideWiseAI/settings/pages
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. On the next push to `main` (or clicking **Actions → Run workflow**), your live HTTPS website publishes at:
-   `https://addagadadinesh.github.io/GuideWiseAI/`
+See **[docs/CLOUDFLARE_PAGES_GUIDE.md](CLOUDFLARE_PAGES_GUIDE.md)** for exact dashboard settings (`guidewise-ai`, branch `main`, root `frontend`, build `npm run build`, output `dist`, env `VITE_BASE_PATH=/` & `VITE_DEMO_MODE=true`), automatic deploys, rollbacks, and disabling hosting.
 
-*(Note: Because GitHub Pages hosts static files only, it runs in honest Local Preview + Guest Mode with zero backend cost.)*
+*(Note: Because Cloudflare Pages hosts static files only in this zero-cost setup, the site runs in honest Guest Mode + browser-local account preview with ₹0 cost.)*
 
 ---
 
@@ -43,7 +39,7 @@ To publish for **$0.00**:
 
 ## 3. What Cannot Be Done at Strict Zero Cost
 
-- **Custom domain** (`.com` / `.in` registration costs money; use free `*.github.io` / `*.pages.dev` URLs instead).
+- **Custom domain** (`.com` / `.in` registration costs money; use the free `*.pages.dev` URL instead).
 - **Paid LLM APIs / Amazon Bedrock** without a payment method or strict billing exposure.
 - **AWS S3 + CloudFront + Cognito + DynamoDB live deployment** (AWS requires a payment method on account setup, and Free Tier does not guarantee zero cost if usage exceeds limits).
 - **SLA-guaranteed uptime or high-volume multi-user cloud backend** without paid tiers or third-party account signup.
