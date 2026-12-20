@@ -1,11 +1,11 @@
-"""Seed WinterWiseGuidance DynamoDB table from frontend/src/data.js.
+"""Seed GuideWiseGuidance DynamoDB table from frontend/src/data.js.
 
 Uses Node.js to read frontend/src/data.js as the single source of truth so
 guides never drift between frontend and backend.
 
 Usage:
     python backend/scripts/seed_guidance.py --dry-run
-    python backend/scripts/seed_guidance.py --table WinterWiseGuidance --region ap-south-1
+    python backend/scripts/seed_guidance.py --table GuideWiseGuidance --region ap-south-1
 """
 
 import argparse
@@ -55,8 +55,8 @@ def load_guides_from_frontend():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Seed WinterWiseGuidance table")
-    parser.add_argument("--table", default="WinterWiseGuidance")
+    parser = argparse.ArgumentParser(description="Seed GuideWiseGuidance table")
+    parser.add_argument("--table", default="GuideWiseGuidance")
     parser.add_argument("--region", default="ap-south-1")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()

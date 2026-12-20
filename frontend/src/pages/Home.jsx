@@ -30,7 +30,7 @@ export default function Home({
       <section className="hero">
         <div className="hero-content">
           <div className="hero-kicker">
-            <span className="pulse-dot"></span> WINTER & FESTIVE-SEASON AWARENESS
+            <span className="pulse-dot"></span> YOUR AI GUIDE TO TRAVEL, SAFETY &amp; CONSUMER RIGHTS
           </div>
           <h1>
             Know your rights.
@@ -38,8 +38,8 @@ export default function Home({
             <span>Move with confidence.</span>
           </h1>
           <p>
-            Clear, practical guidance for winter travel, festive shopping and seasonal safety
-            — with an AI assistant to help you find your next step.
+            Clear, practical guidance for travel, seasonal safety, and consumer protection
+            — with an AI assistant to help you navigate everyday situations and find your next step.
           </p>
           <div className="hero-actions">
             <button
@@ -47,7 +47,7 @@ export default function Home({
               className="primary-btn"
               onClick={() => setPage('assistant')}
             >
-              Ask WinterWise AI <ArrowRight size={17} />
+              Ask GuideWise AI <ArrowRight size={17} />
             </button>
             <button
               type="button"
@@ -73,7 +73,7 @@ export default function Home({
             <div className="sphere-glow"></div>
             <Sparkles size={48} />
             <span>
-              WINTER
+              GUIDE
               <br />
               WISE
             </span>
@@ -140,7 +140,7 @@ export default function Home({
           <span className="eyebrow light">YOUR QUESTION, CLEARER ANSWERS</span>
           <h2>Not sure where to start?</h2>
           <p>
-            Describe what happened. WinterWise AI can help organise the issue and point you
+            Describe what happened. GuideWise AI can help organise the issue and point you
             toward relevant official resources.
           </p>
         </div>
@@ -202,7 +202,7 @@ export default function Home({
       <section className="disclaimer">
         <ShieldCheck size={20} />
         <p>
-          <b>Use information responsibly.</b> WinterWise AI provides general awareness, not
+          <b>Use information responsibly.</b> GuideWise AI provides general awareness, not
           legal or medical advice. Always verify current rules, weather warnings, deadlines,
           and procedures with the relevant official authority.
         </p>

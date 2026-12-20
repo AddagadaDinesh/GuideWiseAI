@@ -78,11 +78,11 @@ class FakeTable:
 
 def install_fakes():
     tables = {
-        "WinterWiseGuidance": FakeTable("guidanceId"),
-        "WinterWiseProfiles": FakeTable("userId"),
-        "WinterWiseConversations": FakeTable("userId", "conversationId"),
-        "WinterWiseFavorites": FakeTable("userId", "guideId"),
-        "WinterWiseMetadata": FakeTable("metricKey"),
+        "GuideWiseGuidance": FakeTable("guidanceId"),
+        "GuideWiseProfiles": FakeTable("userId"),
+        "GuideWiseConversations": FakeTable("userId", "conversationId"),
+        "GuideWiseFavorites": FakeTable("userId", "guideId"),
+        "GuideWiseMetadata": FakeTable("metricKey"),
     }
 
     class FakeResource:
@@ -126,11 +126,11 @@ def install_fakes():
     sys.modules["botocore"] = botocore_mod
     sys.modules["botocore.exceptions"] = exc_mod
 
-    os.environ["GUIDANCE_TABLE"] = "WinterWiseGuidance"
-    os.environ["PROFILES_TABLE"] = "WinterWiseProfiles"
-    os.environ["CONVERSATIONS_TABLE"] = "WinterWiseConversations"
-    os.environ["FAVORITES_TABLE"] = "WinterWiseFavorites"
-    os.environ["METADATA_TABLE"] = "WinterWiseMetadata"
+    os.environ["GUIDANCE_TABLE"] = "GuideWiseGuidance"
+    os.environ["PROFILES_TABLE"] = "GuideWiseProfiles"
+    os.environ["CONVERSATIONS_TABLE"] = "GuideWiseConversations"
+    os.environ["FAVORITES_TABLE"] = "GuideWiseFavorites"
+    os.environ["METADATA_TABLE"] = "GuideWiseMetadata"
     os.environ["BEDROCK_MODEL_ID"] = ""
     os.environ["ALLOWED_ORIGIN"] = "https://example.cloudfront.net"
 
@@ -146,7 +146,7 @@ def load_fn(rel_path, mod_name):
     return mod
 
 
-class TestWinterWiseLambdas(unittest.TestCase):
+class TestGuideWiseLambdas(unittest.TestCase):
     def setUp(self):
         self.tables, self.bedrock = install_fakes()
         self.assistant = load_fn("functions/assistant/app.py", "ww_assistant")
@@ -194,7 +194,7 @@ class TestWinterWiseLambdas(unittest.TestCase):
         self.assertEqual(self.assistant.lambda_handler({"httpMethod": "POST", "body": json.dumps({"question": "x" * 1001})}, None)["statusCode"], 400)
 
         # Seed a guide for grounding
-        self.tables["WinterWiseGuidance"].put_item(
+        self.tables["GuideWiseGuidance"].put_item(
             Item={
                 "guidanceId": "snow-ice-roads",
                 "title": "Snow and icy-road precautions",
@@ -213,7 +213,7 @@ class TestWinterWiseLambdas(unittest.TestCase):
         payload = json.loads(res["body"])
         self.assertEqual(payload["mode"], "bedrock")
         self.assertEqual(len(payload["sources"]), 1)
-        self.assertEqual(self.tables["WinterWiseMetadata"].get_item({"metricKey": "ai_requests_total"})["Item"]["count"], 1)
+        self.assertEqual(self.tables["GuideWiseMetadata"].get_item({"metricKey": "ai_requests_total"})["Item"]["count"], 1)
 
         # Bedrock error mapping
         self.bedrock.fail_code = "ThrottlingException"

@@ -1,9 +1,9 @@
-# WinterWise AI - Safe AWS Production Deployment Script
+# GuideWise AI - Safe AWS Production Deployment Script
 # Run ONLY after reviewing cost estimates and completing `aws configure`.
 param(
   [string]$Region = "ap-south-1",
-  [string]$BackendStack = "winterwise-backend",
-  [string]$FrontendStack = "winterwise-frontend",
+  [string]$BackendStack = "guidewise-backend",
+  [string]$FrontendStack = "guidewise-frontend",
   [string]$BedrockModelId = "",
   [string]$BedrockModelArn = "",
   [switch]$SkipSeed
@@ -64,7 +64,7 @@ $ClientId = ($BackendOutputs | Where-Object OutputKey -eq "CognitoClientId").Out
 
 if (-not $SkipSeed) {
   Write-Host "4/6 Seeding verified guides into DynamoDB..." -ForegroundColor Cyan
-  python "$RepoRoot\backend\scripts\seed_guidance.py" --table WinterWiseGuidance --region $Region
+  python "$RepoRoot\backend\scripts\seed_guidance.py" --table GuideWiseGuidance --region $Region
 }
 
 Write-Host "5/6 Writing frontend/.env (gitignored) and building production bundle..." -ForegroundColor Cyan

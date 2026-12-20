@@ -140,7 +140,7 @@ export function UserDashboard({
   return (
     <main className="page-shell">
       <div className="page-intro">
-        <span className="eyebrow">YOUR SPACE</span>
+        <span className="eyebrow">YOUR GUIDEWISE SPACE</span>
         <h1>Welcome, {user?.name || 'there'}.</h1>
         <p>
           Private dashboard scoped strictly to <b>{user?.email || 'your account'}</b>. Other
@@ -573,7 +573,7 @@ export function AdminDashboard({
   return (
     <main className="page-shell">
       <div className="page-intro">
-        <span className="eyebrow">ADMINISTRATION</span>
+        <span className="eyebrow">GUIDEWISE ADMINISTRATION</span>
         <h1>Content & analytics overview</h1>
         <p>
           {isCognitoConfigured

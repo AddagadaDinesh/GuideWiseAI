@@ -1,6 +1,6 @@
 import React from 'react';
 import {
-  Snowflake,
+  Compass,
   Menu,
   X,
   LogIn,
@@ -36,10 +36,10 @@ export default function Header({ page, setPage, user, onLogout }) {
       <div className="nav-wrap">
         <button type="button" className="brand" onClick={() => navigate('home')}>
           <span className="brand-mark">
-            <Snowflake size={21} />
+            <Compass size={21} />
           </span>
           <span>
-            WinterWise<span className="brand-ai"> AI</span>
+            GuideWise<span className="brand-ai"> AI</span>
           </span>
         </button>
 

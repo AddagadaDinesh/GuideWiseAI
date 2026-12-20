@@ -1,4 +1,6 @@
-# WinterWise AI — AWS Architecture
+# GuideWise AI — AWS Architecture
+
+> **Your AI Guide to Travel, Safety & Consumer Rights.**
 
 ## High-Level Request Flow
 

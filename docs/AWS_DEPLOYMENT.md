@@ -1,4 +1,4 @@
-# AWS Deployment Guide
+# GuideWise AI — AWS Deployment Guide
 
 > **Important:** No AWS resources have been deployed automatically. Deploy only with explicit account-owner approval after reviewing pricing and IAM permissions.
 
@@ -65,7 +65,7 @@ npm run build
 ```powershell
 aws cloudformation deploy `
   --template-file backend/frontend-hosting.yaml `
-  --stack-name winterwise-frontend `
+  --stack-name guidewise-frontend `
   --capabilities CAPABILITY_IAM
 
 aws s3 sync frontend/dist s3://YOUR_BUCKET_NAME --delete
@@ -94,6 +94,6 @@ Then update the backend stack's `AllowedOrigin` parameter to the CloudFront `Web
 - To delete deployed stacks:
   ```powershell
   aws s3 rm s3://YOUR_BUCKET_NAME --recursive
-  aws cloudformation delete-stack --stack-name winterwise-frontend
+  aws cloudformation delete-stack --stack-name guidewise-frontend
   sam delete --stack-name YOUR_BACKEND_STACK_NAME
   ```

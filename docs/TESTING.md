@@ -1,4 +1,4 @@
-# WinterWise AI — Testing Report
+# GuideWise AI — Testing Report
 
 All tests listed below were actually executed in this environment (`Node.js v20.19.6`, `npm 11.7.0`, `Python 3.13.1`).
 

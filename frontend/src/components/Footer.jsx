@@ -1,5 +1,5 @@
 import React from 'react';
-import { Snowflake, ExternalLink } from 'lucide-react';
+import { Compass, ExternalLink } from 'lucide-react';
 
 export default function Footer({ setPage }) {
   return (
@@ -8,13 +8,12 @@ export default function Footer({ setPage }) {
         <div>
           <div className="brand footer-brand">
             <span className="brand-mark">
-              <Snowflake size={20} />
+              <Compass size={20} />
             </span>
-            WinterWise<span className="brand-ai"> AI</span>
+            GuideWise<span className="brand-ai"> AI</span>
           </div>
           <p>
-            Clear, practical awareness for winter travel, seasonal safety, and
-            festive-season consumer concerns.
+            Your AI Guide to Travel, Safety &amp; Consumer Rights.
           </p>
         </div>
         <div>
@@ -49,7 +48,7 @@ export default function Footer({ setPage }) {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} WinterWise AI</span>
+        <span>© {new Date().getFullYear()} GuideWise AI</span>
         <span>General awareness only · Not legal or medical advice · Emergency: 112</span>
       </div>
     </footer>

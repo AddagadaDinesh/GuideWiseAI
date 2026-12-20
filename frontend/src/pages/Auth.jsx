@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  Snowflake,
+  Compass,
   Mail,
   Lock,
   User,
@@ -186,7 +186,7 @@ export default function Auth({ mode, setPage, onAuth, onContinueGuest }) {
         </button>
 
         <div className="auth-icon">
-          <Snowflake />
+          <Compass />
         </div>
 
         {step === 'confirm' && (
@@ -312,7 +312,7 @@ export default function Auth({ mode, setPage, onAuth, onContinueGuest }) {
             <h1>{mode === 'register' ? 'Create Account' : 'Welcome back'}</h1>
             <p>
               {mode === 'register'
-                ? 'Create a WinterWise AI account to save favourite guides and chat history.'
+                ? 'Create a GuideWise AI account to save favourite guides and chat history.'
                 : 'Sign in to access your saved guides, chat history, and personal dashboard.'}
             </p>
 
@@ -426,7 +426,7 @@ export default function Auth({ mode, setPage, onAuth, onContinueGuest }) {
                 </>
               ) : (
                 <>
-                  New to WinterWise AI?{' '}
+                  New to GuideWise AI?{' '}
                   <button
                     type="button"
                     className="inline-create"

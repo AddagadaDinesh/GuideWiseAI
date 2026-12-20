@@ -1,6 +1,6 @@
 AWSTemplateFormatVersion: '2010-09-09'
 Transform: AWS::Serverless-2016-10-31
-Description: WinterWise AI serverless backend with Guest Mode, Cognito Auth, Profiles, Bedrock AI, and Admin RBAC
+Description: GuideWise AI serverless backend — Travel, Safety & Consumer Rights with Guest Mode, Cognito Auth, Bedrock AI, and Admin RBAC
 
 Parameters:
   AllowedOrigin:
@@ -29,10 +29,10 @@ Globals:
         ALLOWED_ORIGIN: !Ref AllowedOrigin
 
 Resources:
-  WinterWiseUserPool:
+  GuideWiseUserPool:
     Type: AWS::Cognito::UserPool
     Properties:
-      UserPoolName: WinterWiseUserPool
+      UserPoolName: GuideWiseUserPool
       UsernameAttributes: [email]
       AutoVerifiedAttributes: [email]
       Policies:
@@ -52,11 +52,11 @@ Resources:
           Mutable: true
           Required: false
 
-  WinterWiseUserPoolClient:
+  GuideWiseUserPoolClient:
     Type: AWS::Cognito::UserPoolClient
     Properties:
-      ClientName: WinterWiseWebClient
-      UserPoolId: !Ref WinterWiseUserPool
+      ClientName: GuideWiseWebClient
+      UserPoolId: !Ref GuideWiseUserPool
       GenerateSecret: false
       AccessTokenValidity: 1
       IdTokenValidity: 1
@@ -75,10 +75,10 @@ Resources:
     Type: AWS::Cognito::UserPoolGroup
     Properties:
       GroupName: admin
-      UserPoolId: !Ref WinterWiseUserPool
+      UserPoolId: !Ref GuideWiseUserPool
       Description: Administrators allowed to manage guidance content and view aggregate analytics
 
-  WinterWiseApi:
+  GuideWiseApi:
     Type: AWS::Serverless::Api
     Properties:
       StageName: Prod
@@ -96,12 +96,12 @@ Resources:
         AddDefaultAuthorizerToCorsPreflight: false
         Authorizers:
           CognitoAuthorizer:
-            UserPoolArn: !GetAtt WinterWiseUserPool.Arn
+            UserPoolArn: !GetAtt GuideWiseUserPool.Arn
 
   GuidanceTable:
     Type: AWS::DynamoDB::Table
     Properties:
-      TableName: WinterWiseGuidance
+      TableName: GuideWiseGuidance
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
         - { AttributeName: guidanceId, AttributeType: S }
@@ -111,7 +111,7 @@ Resources:
   ProfilesTable:
     Type: AWS::DynamoDB::Table
     Properties:
-      TableName: WinterWiseProfiles
+      TableName: GuideWiseProfiles
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
         - { AttributeName: userId, AttributeType: S }
@@ -121,7 +121,7 @@ Resources:
   ConversationsTable:
     Type: AWS::DynamoDB::Table
     Properties:
-      TableName: WinterWiseConversations
+      TableName: GuideWiseConversations
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
         - { AttributeName: userId, AttributeType: S }
@@ -133,7 +133,7 @@ Resources:
   FavoritesTable:
     Type: AWS::DynamoDB::Table
     Properties:
-      TableName: WinterWiseFavorites
+      TableName: GuideWiseFavorites
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
         - { AttributeName: userId, AttributeType: S }
@@ -145,7 +145,7 @@ Resources:
   MetadataTable:
     Type: AWS::DynamoDB::Table
     Properties:
-      TableName: WinterWiseMetadata
+      TableName: GuideWiseMetadata
       BillingMode: PAY_PER_REQUEST
       AttributeDefinitions:
         - { AttributeName: metricKey, AttributeType: S }
@@ -178,7 +178,7 @@ Resources:
         Ask:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /assistant
             Method: post
             Auth:
@@ -198,7 +198,7 @@ Resources:
         List:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /guidance
             Method: get
             Auth:
@@ -206,19 +206,19 @@ Resources:
         Create:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /guidance
             Method: post
         Update:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /guidance/{guidanceId}
             Method: put
         Delete:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /guidance/{guidanceId}
             Method: delete
 
@@ -236,19 +236,19 @@ Resources:
         Get:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /profile
             Method: get
         Put:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /profile
             Method: put
         Delete:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /profile
             Method: delete
 
@@ -266,19 +266,19 @@ Resources:
         List:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /conversations
             Method: get
         Save:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /conversations
             Method: post
         Delete:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /conversations/{conversationId}
             Method: delete
 
@@ -296,19 +296,19 @@ Resources:
         List:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /favorites
             Method: get
         Save:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /favorites
             Method: post
         Delete:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /favorites/{guideId}
             Method: delete
 
@@ -330,20 +330,20 @@ Resources:
         Status:
           Type: Api
           Properties:
-            RestApiId: !Ref WinterWiseApi
+            RestApiId: !Ref GuideWiseApi
             Path: /admin
             Method: get
 
 Outputs:
   ApiUrl:
     Description: API Gateway endpoint for VITE_API_BASE_URL
-    Value: !Sub 'https://${WinterWiseApi}.execute-api.${AWS::Region}.amazonaws.com/Prod'
+    Value: !Sub 'https://${GuideWiseApi}.execute-api.${AWS::Region}.amazonaws.com/Prod'
   CognitoUserPoolId:
     Description: Cognito User Pool ID for VITE_COGNITO_USER_POOL_ID
-    Value: !Ref WinterWiseUserPool
+    Value: !Ref GuideWiseUserPool
   CognitoClientId:
     Description: Cognito App Client ID for VITE_COGNITO_CLIENT_ID
-    Value: !Ref WinterWiseUserPoolClient
+    Value: !Ref GuideWiseUserPoolClient
   AwsRegion:
     Description: Deployed AWS Region for VITE_AWS_REGION
     Value: !Ref AWS::Region

@@ -21,7 +21,7 @@ const MAX_QUESTION_LEN = 1000;
 
 const WELCOME_MESSAGE = {
   role: 'assistant',
-  text: "Hello! I'm WinterWise AI. Ask me about winter travel preparation, cold-weather safety, icy roads, train delays, or festive consumer-protection concerns. I share general awareness and point you toward official sources — not legal or emergency advice.",
+  text: "Hello! I'm GuideWise AI — your AI Guide to Travel, Safety & Consumer Rights. Ask me about travel preparation, seasonal safety, consumer protection, or everyday guidance. I share general awareness and point you toward official sources — not legal or emergency advice.",
   sources: [],
 };
 
@@ -82,7 +82,7 @@ function makeLocalAnswer(question, allGuides) {
     : '';
 
   return {
-    text: `Here is general awareness based on the WinterWise guides.${stepText}\n\nAlways verify current rules, weather warnings, deadlines, and procedures with the linked official source. This is general educational guidance, not legal or medical advice.`,
+    text: `Here is general awareness based on the GuideWise guides.${stepText}\n\nAlways verify current rules, weather warnings, deadlines, and procedures with the linked official source. This is general educational guidance, not legal or medical advice.`,
     sources: scored,
   };
 }
@@ -198,7 +198,7 @@ export default function Assistant({
             ...m,
             {
               role: 'assistant',
-              text: `I'm temporarily unable to connect to the live WinterWise AI service (${msg}).\n\nPlease try again in a moment, or explore the Winter Travel, Seasonal Safety, and Consumer Protection guides directly. In an immediate emergency in India, call 112.`,
+              text: `I'm temporarily unable to connect to the live GuideWise AI service (${msg}).\n\nPlease try again in a moment, or explore the Winter Travel, Seasonal Safety, and Consumer Protection guides directly. In an immediate emergency in India, call 112.`,
               sources: [],
             },
           ]);
@@ -247,7 +247,7 @@ export default function Assistant({
     try {
       const saved = await onSaveChat({
         conversationId: conversationId || `chat_${Date.now()}`,
-        title: firstUserMsg?.text?.slice(0, 80) || 'WinterWise conversation',
+        title: firstUserMsg?.text?.slice(0, 80) || 'GuideWise conversation',
         messages,
       });
       if (saved?.conversationId) {
@@ -263,11 +263,10 @@ export default function Assistant({
   return (
     <main className="page-shell assistant-shell">
       <div className="page-intro">
-        <span className="eyebrow">WINTERWISE AI</span>
+        <span className="eyebrow">GUIDEWISE AI</span>
         <h1>Ask. Understand. Take your next step.</h1>
         <p>
-          Ask about winter travel preparation, cold-weather safety, and festive consumer
-          concerns.{' '}
+          Your AI Guide to Travel, Safety &amp; Consumer Rights.{' '}
           {assistantMode === 'bedrock'
             ? 'Powered by Amazon Bedrock with grounded guidance.'
             : assistantMode === 'unavailable'
@@ -320,13 +319,13 @@ export default function Assistant({
           </div>
         </aside>
 
-        <section className="chat-panel" aria-label="WinterWise AI chat">
+        <section className="chat-panel" aria-label="GuideWise AI chat">
           <div className="chat-head">
             <div className="bot-avatar">
               <Bot size={19} />
             </div>
             <div>
-              <b>WinterWise Assistant</b>
+              <b>GuideWise Assistant</b>
               <small>
                 <span className="online-dot"></span>
                 {assistantMode === 'bedrock'
@@ -419,7 +418,7 @@ export default function Assistant({
             ))}
             {busy && (
               <div className="typing" role="status">
-                WinterWise is preparing a response…
+                GuideWise is preparing a response…
               </div>
             )}
             <div ref={end} />

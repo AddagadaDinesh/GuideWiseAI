@@ -48,7 +48,7 @@ function extractUserFromIdToken(idToken) {
   const role =
     claims['custom:role'] === 'admin' || groups.includes('admin') ? 'admin' : 'user';
   const email = claims.email || '';
-  const name = claims.name || (email ? email.split('@')[0] : 'WinterWise User');
+  const name = claims.name || (email ? email.split('@')[0] : 'GuideWise User');
   return {
     id: claims.sub,
     email,

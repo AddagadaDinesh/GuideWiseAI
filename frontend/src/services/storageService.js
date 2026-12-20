@@ -167,7 +167,7 @@ export async function saveConversation(userId, conversation) {
 
   const payload = {
     conversationId: conversation.conversationId || `chat_${Date.now()}`,
-    title: (conversation.title || 'WinterWise conversation').slice(0, 120),
+    title: (conversation.title || 'GuideWise conversation').slice(0, 120),
     messages: (conversation.messages || []).slice(0, 50),
     createdAt: conversation.createdAt || new Date().toISOString(),
     updatedAt: new Date().toISOString(),

@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: '2010-09-09'
-Description: Optional WinterWise AI production frontend hosting (private S3 + CloudFront OAC)
+Description: Optional GuideWise AI production frontend hosting (private S3 + CloudFront OAC)
 
 Resources:
   FrontendBucket:
@@ -19,7 +19,7 @@ Resources:
     Type: AWS::CloudFront::OriginAccessControl
     Properties:
       OriginAccessControlConfig:
-        Name: WinterWiseFrontendOAC
+        Name: GuideWiseFrontendOAC
         OriginAccessControlOriginType: s3
         SigningBehavior: always
         SigningProtocol: sigv4
@@ -28,7 +28,7 @@ Resources:
     Type: AWS::CloudFront::ResponseHeadersPolicy
     Properties:
       ResponseHeadersPolicyConfig:
-        Name: WinterWiseSecurityHeaders
+        Name: GuideWiseSecurityHeaders
         SecurityHeadersConfig:
           ContentTypeOptions: { Override: true }
           FrameOptions: { FrameOption: DENY, Override: true }

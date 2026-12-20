@@ -223,7 +223,7 @@ export default function App() {
   if (!authReady) {
     content = (
       <main className="page-shell">
-        <div className="empty-state">Loading WinterWise AI…</div>
+        <div className="empty-state">Loading GuideWise AI…</div>
       </main>
     );
   } else if (page === 'login' || page === 'register') {

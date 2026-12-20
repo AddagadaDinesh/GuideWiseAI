@@ -1,6 +1,8 @@
-# WinterWise AI
+# GuideWise AI
 
-A responsive winter travel, seasonal safety, and festive-season consumer-protection awareness web application built with React, Vite, Python AWS Lambda, Amazon API Gateway, Amazon DynamoDB, Amazon Cognito, and Amazon Bedrock.
+**Your AI Guide to Travel, Safety & Consumer Rights.**
+
+A responsive awareness website for travel guidance and travel-related rights, consumer protection and complaint procedures, seasonal safety, and practical everyday guidance — built with React, Vite, Python AWS Lambda, Amazon API Gateway, Amazon DynamoDB, Amazon Cognito, and Amazon Bedrock.
 
 > **Status:** Complete local application + AWS serverless infrastructure-as-code (`backend/template.yaml` and optional `backend/frontend-hosting.yaml`). AWS services are **not connected or deployed** until you deploy them with your own AWS account credentials and configure `frontend/.env`.
 
@@ -15,7 +17,7 @@ General awareness only — not legal or medical advice. Verify rules, weather ad
   - **Winter Travel**: clothing preparation, travel packing checklist, road travel precautions, travel planning, train delays/cancellations, lost belongings.
   - **Seasonal Safety**: cold-weather health & safety, snow and icy-road precautions, emergency preparation, fog & low-visibility safety.
   - **Consumer Protection**: core consumer rights, online shopping disputes, refunds & cancellations, damaged/defective products, complaint filing process, official grievance resources.
-- **WinterWise AI Assistant**
+- **GuideWise AI Assistant**
   - Calls Amazon Bedrock securely through API Gateway + Lambda with grounded DynamoDB guidance context, input validation, error/throttling handling, and official-source reminders.
   - Falls back cleanly to local sample-guide matching when Bedrock isn't configured or available.
 - **Admin Dashboard (RBAC Protected)**
@@ -76,7 +78,7 @@ python -m unittest discover -s backend/tests -v
 ## Project Structure
 
 ```text
-WinterWiseAI/
+GuideWiseAI/
 ├── frontend/
 │   ├── src/
 │   │   ├── components/       # Header, Footer, GuidanceCard, SignInPromptModal

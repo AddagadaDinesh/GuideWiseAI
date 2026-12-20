@@ -1,4 +1,4 @@
-# WinterWise AI architecture
+# GuideWise AI architecture
 
 ## Request flow
 1. React website is hosted on AWS Amplify.
