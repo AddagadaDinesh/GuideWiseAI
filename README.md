@@ -4,7 +4,7 @@
 
 - **GitHub Repository (Source Control & Backup Only)**: https://github.com/AddagadaDinesh/GuideWiseAI
 - **Branch**: `main`
-- **Zero-Cost Hosting (Configured)**: **Cloudflare Pages** (Free plan, ₹0 / no credit card required) — project `guidewise-ai`, root directory `frontend`, build command `npm run build`, output directory `dist`, env vars `VITE_BASE_PATH=/` & `VITE_DEMO_MODE=true`. Expected URL: `https://guidewise-ai.pages.dev` (see [docs/CLOUDFLARE_PAGES_GUIDE.md](docs/CLOUDFLARE_PAGES_GUIDE.md)). GitHub Pages hosting has been removed.
+- **Zero-Cost Hosting (Cloudflare Workers Static Assets)**: Worker name `guidewiseai` — configured via [wrangler.jsonc](wrangler.jsonc) (`build.command` builds `frontend/dist` at root path `/`, `assets.directory: "./frontend/dist"`, `not_found_handling: "single-page-application"`). Expected URL: `https://guidewiseai.dineshaddagada.workers.dev/`. GitHub Pages hosting has been removed.
 - **AWS Cloud Deployment**: Preserved in `backend/` for future use; **not deployed** under the zero-cost requirement.
 
 ---

@@ -1,6 +1,8 @@
-# GuideWise AI — Cloudflare Pages Deployment Guide (₹0)
+# GuideWise AI — Cloudflare Hosting Guide (₹0)
 
-This project is hosted using **Cloudflare Pages** (Free plan — **no credit card required**, **commercial use allowed**, unlimited static bandwidth, HTTPS included). **GitHub** (`https://github.com/AddagadaDinesh/GuideWiseAI`) is used solely for source-code storage, version control, and backup.
+> **Cloudflare Workers Static Assets (`wrangler.jsonc`):** Your connected Cloudflare deployment (`https://guidewiseai.dineshaddagada.workers.dev/`) runs as a **Worker with Static Assets** (`guidewiseai`). Root [wrangler.jsonc](../wrangler.jsonc) ensures Cloudflare builds `frontend/` first (`npm ci --prefix frontend && npm run build --prefix frontend`) and uploads **only** `./frontend/dist` with `not_found_handling: "single-page-application"`, keeping `frontend/public/_redirects` and `frontend/public/_headers` intact.
+
+This project is hosted on **Cloudflare** (Free plan — **no credit card required**, HTTPS included). **GitHub** (`https://github.com/AddagadaDinesh/GuideWiseAI`) is used solely for source-code storage, version control, and backup.
 
 ---
 
